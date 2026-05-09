@@ -1,0 +1,12 @@
+services:
+  doiworktoday:
+    build: .
+    container_name: doiworktoday
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      FIXED_WORKDAYS: ${FIXED_WORKDAYS:-Thu,Fri,Sat}
+      ALTERNATING_WORKDAYS: ${ALTERNATING_WORKDAYS:-Wed}
+      ANCHOR_DATE: ${ANCHOR_DATE:-2026-05-13}
+      WEEK_START: ${WEEK_START:-Sun}
